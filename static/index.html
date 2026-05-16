@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线课程直播系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线课程直播系统</h1>
+            <div class="role-selector">
+                <button id="btn-lecturer" class="role-btn active">讲师模式</button>
+                <button id="btn-student" class="role-btn">学员模式</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="sidebar">
+                <div class="room-list">
+                    <h3>直播间列表</h3>
+                    <div class="create-room">
+                        <input type="text" id="room-title" placeholder="课程标题">
+                        <input type="text" id="lecturer-name" placeholder="讲师姓名">
+                        <input type="datetime-local" id="start-time">
+                        <button id="btn-create-room">创建直播</button>
+                    </div>
+                    <div id="rooms-container"></div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div id="no-room-selected" class="empty-state">
+                    <p>请选择或创建一个直播间</p>
+                </div>
+
+                <div id="room-content" class="room-content hidden">
+                    <div class="room-header">
+                        <h2 id="current-room-title"></h2>
+                        <span id="room-status" class="status-badge"></span>
+                        <div class="room-controls">
+                            <button id="btn-start-live" class="btn-primary">开始直播</button>
+                            <button id="btn-end-live" class="btn-danger">结束直播</button>
+                            <button id="btn-start-checkin" class="btn-success">发起签到</button>
+                        </div>
+                    </div>
+
+                    <div id="checkin-banner" class="checkin-banner hidden">
+                        <span>签到进行中！剩余时间: <span id="checkin-timer">60</span>秒</span>
+                        <button id="btn-do-checkin" class="btn-success">立即签到</button>
+                    </div>
+
+                    <div class="room-body">
+                        <div class="whiteboard-section">
+                            <h3>白板</h3>
+                            <div class="whiteboard-toolbar">
+                                <button class="tool-btn active" data-tool="pen">画笔</button>
+                                <button class="tool-btn" data-tool="eraser">橡皮擦</button>
+                                <button class="tool-btn" data-tool="clear">清空</button>
+                                <input type="color" id="pen-color" value="#000000">
+                                <input type="range" id="pen-size" min="1" max="20" value="3">
+                            </div>
+                            <canvas id="whiteboard" width="800" height="500"></canvas>
+                        </div>
+
+                        <div class="interaction-section">
+                            <div class="tabs">
+                                <button class="tab-btn active" data-tab="danmaku">弹幕</button>
+                                <button class="tab-btn" data-tab="questions">提问箱</button>
+                                <button class="tab-btn" data-tab="checkins">签到记录</button>
+                                <button class="tab-btn" data-tab="playback">回放</button>
+                            </div>
+
+                            <div id="tab-danmaku" class="tab-content">
+                                <div class="danmaku-input">
+                                    <input type="text" id="danmaku-user" placeholder="你的昵称">
+                                    <input type="text" id="danmaku-content" placeholder="发送弹幕...">
+                                    <button id="btn-send-danmaku">发送</button>
+                                </div>
+                                <div id="pinned-danmaku" class="pinned-danmaku hidden">
+                                    <span class="pin-label">📌 置顶:</span>
+                                    <span id="pinned-content"></span>
+                                </div>
+                                <div id="danmakus-list" class="messages-list"></div>
+                            </div>
+
+                            <div id="tab-questions" class="tab-content hidden">
+                                <div class="question-input">
+                                    <input type="text" id="question-user" placeholder="你的昵称">
+                                    <input type="text" id="question-content" placeholder="提出问题...">
+                                    <button id="btn-ask-question">提问</button>
+                                </div>
+                                <div id="questions-list" class="messages-list"></div>
+                            </div>
+
+                            <div id="tab-checkins" class="tab-content hidden">
+                                <div id="checkins-list" class="messages-list"></div>
+                            </div>
+
+                            <div id="tab-playback" class="tab-content hidden">
+                                <div class="playback-controls">
+                                    <button id="btn-play-playback">播放回放</button>
+                                    <button id="btn-pause-playback">暂停</button>
+                                    <span>进度: <span id="playback-progress">0</span>%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
